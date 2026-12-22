@@ -5,22 +5,15 @@ import { PRODUCTS, getProductCopy } from "./products.ts";
 
 const LOCALES = ["en", "es", "it"] as const;
 
-test("lists the owned products in order with their links", () => {
+test("lists the three owned products in order with their links", () => {
   assert.deepEqual(
     PRODUCTS.map((p) => [p.id, p.href]),
     [
       ["stagionaly", "https://stagionaly.com"],
+      ["orbys", "https://getorbys.com"],
       ["elevate", "https://byelevate.app"],
     ],
   );
-});
-
-test("Orbys is not listed because the product was shut down", () => {
-  for (const p of PRODUCTS) {
-    for (const l of LOCALES) {
-      assert.ok(!/orbys/i.test(JSON.stringify([p, getProductCopy(p, l)])), `${p.id}/${l}`);
-    }
-  }
 });
 
 test("every product has non-empty copy in every locale", () => {
@@ -47,6 +40,20 @@ test("cover images exist in public/ and are served from /images/products", () =>
   for (const p of PRODUCTS) {
     assert.ok(p.image.startsWith("/images/products/"));
     assert.ok(existsSync(new URL(`../public${p.image}`, import.meta.url)), p.image);
+  }
+});
+
+test("Orbys describes the online store, not the old agency management suite", () => {
+  const orbys = PRODUCTS.find((p) => p.id === "orbys")!;
+  assert.ok(!orbys.tags.includes("MCP"), "tags");
+  assert.ok(orbys.tags.includes("Mercado Pago"), "tags");
+  for (const l of LOCALES) {
+    const text = JSON.stringify([getProductCopy(orbys, l), orbys.imageAlt[l]]).toLowerCase();
+    assert.ok(
+      !/agency|agencias|agenzie|\bmcp\b|capsule codes|multi-tenant/.test(text),
+      `${l} still describes the old product`,
+    );
+    assert.ok(/mercado pago/.test(text), `${l} mentions Mercado Pago`);
   }
 });
 

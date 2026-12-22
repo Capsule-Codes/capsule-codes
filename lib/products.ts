@@ -8,7 +8,7 @@ export interface ProductCopy {
 }
 
 export interface Product {
-  id: "stagionaly" | "elevate";
+  id: "stagionaly" | "orbys" | "elevate";
   name: string;
   href: string;
   /** Static cover (1600x1000) served by next/image from /public. */
@@ -51,6 +51,36 @@ export const PRODUCTS: Product[] = [
         tagline: "La bacheca di lavoro per l'ospitalità stagionale italiana",
         description:
           "Mette in contatto hotel, ristoranti e beach club con lavoratori stagionali in Italia. Sviluppato insieme a Miguel, cofondatore con anni di esperienza nel settore alberghiero.",
+      },
+    },
+  },
+  {
+    id: "orbys",
+    name: "Orbys",
+    href: "https://getorbys.com",
+    image: "/images/products/orbys.webp",
+    imageAlt: {
+      en: "Orbys, the online store for small businesses",
+      es: "Orbys, la tienda online para pequeños comercios",
+      it: "Orbys, il negozio online per piccole attività",
+    },
+    status: "live",
+    tags: ["Next.js", "Supabase", "Mercado Pago"],
+    copy: {
+      en: {
+        tagline: "Your shop, online. And customers who come back.",
+        description:
+          "Your online menu with orders, Mercado Pago payments and points for your customers. 0% commission per order. Built for small Argentine businesses: kiosks, restaurants, bakeries and greengrocers.",
+      },
+      es: {
+        tagline: "Tu local, online. Y que tus clientes vuelvan.",
+        description:
+          "Tu carta online con pedidos, cobro con Mercado Pago y puntos para tus clientes. 0% de comisión por pedido. Pensado para pequeños comercios argentinos: kioscos, restós, panaderías y verdulerías.",
+      },
+      it: {
+        tagline: "Il tuo locale, online. E che i tuoi clienti tornino.",
+        description:
+          "Il tuo menu online con ordini, pagamenti con Mercado Pago e punti per i tuoi clienti. 0% di commissione per ordine. Pensato per piccole attività argentine: chioschi, ristoranti, panetterie e fruttivendoli.",
       },
     },
   },
