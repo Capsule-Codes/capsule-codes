@@ -60,6 +60,9 @@ export async function generateMetadata({ params }: Pick<LayoutProps, "params">):
     },
     verification: {
       google: "your-google-verification-code",
+      other: {
+        "facebook-domain-verification": "5u4kec7cnsf3ts75f7xllzv8lmn8ze",
+      },
     },
   };
 }
