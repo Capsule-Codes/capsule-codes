@@ -57,30 +57,30 @@ export const PRODUCTS: Product[] = [
   {
     id: "orbys",
     name: "Orbys",
-    href: "https://www.getorbys.com",
+    href: "https://getorbys.com",
     image: "/images/products/orbys.webp",
     imageAlt: {
-      en: "Orbys, the agency management suite",
-      es: "Orbys, la suite de gestión para agencias",
-      it: "Orbys, la suite di gestione per agenzie",
+      en: "Orbys, the online store for small businesses",
+      es: "Orbys, la tienda online para pequeños comercios",
+      it: "Orbys, il negozio online per piccole attività",
     },
     status: "live",
-    tags: ["Next.js", "Supabase", "MCP"],
+    tags: ["Next.js", "Supabase", "Mercado Pago"],
     copy: {
       en: {
-        tagline: "An agency management suite that your AI assistant can operate",
+        tagline: "Your shop, online. And customers who come back.",
         description:
-          "Multi-tenant SaaS for agencies: clients, projects, time tracking with approvals, billing and partner splits, with a remote MCP server built in. Capsule Codes runs on it.",
+          "Your online menu with orders, Mercado Pago payments and points for your customers. 0% commission per order. Built for small Argentine businesses: kiosks, restaurants, bakeries and greengrocers.",
       },
       es: {
-        tagline: "Una suite de gestión para agencias que tu asistente de IA puede operar",
+        tagline: "Tu local, online. Y que tus clientes vuelvan.",
         description:
-          "SaaS multi-tenant para agencias: clientes, proyectos, control de horas con aprobaciones, facturación y reparto entre socios, con un servidor MCP remoto integrado. Capsule Codes funciona sobre él.",
+          "Tu carta online con pedidos, cobro con Mercado Pago y puntos para tus clientes. 0% de comisión por pedido. Pensado para pequeños comercios argentinos: kioscos, restós, panaderías y verdulerías.",
       },
       it: {
-        tagline: "Una suite di gestione per agenzie che il tuo assistente IA può usare",
+        tagline: "Il tuo locale, online. E che i tuoi clienti tornino.",
         description:
-          "SaaS multi-tenant per agenzie: clienti, progetti, rilevazione delle ore con approvazioni, fatturazione e ripartizione tra soci, con un server MCP remoto integrato. Capsule Codes lavora con Orbys.",
+          "Il tuo menu online con ordini, pagamenti con Mercado Pago e punti per i tuoi clienti. 0% di commissione per ordine. Pensato per piccole attività argentine: chioschi, ristoranti, panetterie e fruttivendoli.",
       },
     },
   },
